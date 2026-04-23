@@ -13,7 +13,7 @@ uploader.addEventListener("drop", (e) => {
 });
 
 uploader.addEventListener("click", () => {
-  const input = document.createElement("input"); // 👈 fixed typo
+  const input = document.createElement("input");
   input.type = "file";
   input.accept = "audio/*";
   input.multiple = true;
@@ -49,10 +49,36 @@ function handleFiles(files) {
   if (playlist.length === files.length) playTrack(0);
 }
 
+const prevBtn = document.createElement("button");
+prevBtn.innerText = "⏮";
+document.body.appendChild(prevBtn);
+
+const nextBtn = document.createElement("button");
+nextBtn.innerText = "⏭";
+document.body.appendChild(nextBtn);
+
+prevBtn.addEventListener("click", () => {
+  if (currentTrack > 0) {
+    currentTrack--;
+    playTrack(currentTrack);
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentTrack < playlist.length - 1) {
+    currentTrack++;
+    playTrack(currentTrack);
+  }
+});
+
 function playTrack(index) {
   currentTrack = index;
   audio.src = playlist[index].url;
-  audio.play();
+
+  const items = playlistEl.querySelectorAll("li");
+  items.forEach((item) => item.classList.remove("active"));
+  items[index].classList.add("active");
+  //audio.play();
 }
 
 audio.addEventListener("ended", () => {
